@@ -18,6 +18,7 @@ import com.example.data.repository.LedgerRepository
 import com.example.ui.screens.BackupScreen
 import com.example.ui.screens.CustomerDetailScreen
 import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.UserGuideScreen
 import com.example.ui.theme.CreditLedgerTheme
 import com.example.ui.viewmodel.BackupViewModel
 import com.example.ui.viewmodel.CustomerDetailViewModel
@@ -28,6 +29,7 @@ import com.example.util.ProvideAppLanguage
 private const val ROUTE_HOME = "home"
 private const val ROUTE_CUSTOMER_DETAIL = "customer/{customerId}"
 private const val ROUTE_BACKUP = "backup"
+private const val ROUTE_GUIDE = "guide"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,6 +70,9 @@ private fun CreditLedgerNavGraph(repository: LedgerRepository) {
                 },
                 onOpenBackup = {
                     navController.navigate(ROUTE_BACKUP)
+                },
+                onOpenGuide = {
+                    navController.navigate(ROUTE_GUIDE)
                 }
             )
         }
@@ -96,6 +101,13 @@ private fun CreditLedgerNavGraph(repository: LedgerRepository) {
             )
             BackupScreen(
                 viewModel = backupViewModel,
+                onNavigateBack = { navController.popBackStack() },
+                onOpenGuide = { navController.navigate(ROUTE_GUIDE) }
+            )
+        }
+
+        composable(route = ROUTE_GUIDE) {
+            UserGuideScreen(
                 onNavigateBack = { navController.popBackStack() }
             )
         }

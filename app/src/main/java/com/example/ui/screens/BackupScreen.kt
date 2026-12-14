@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Storefront
@@ -82,7 +83,8 @@ import java.util.Locale
 @Composable
 fun BackupScreen(
     viewModel: BackupViewModel,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    onOpenGuide: () -> Unit
 ) {
     val savedShopName by viewModel.shopName.collectAsStateWithLifecycle()
     val pendingRestore by viewModel.pendingRestore.collectAsStateWithLifecycle()
@@ -394,6 +396,69 @@ fun BackupScreen(
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
                                         text = appString(R.string.action_import_backup),
+                                        style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
+                                        fontWeight = FontWeight.Bold,
+                                        color = EmeraldPrimary,
+                                        maxLines = 1,
+                                        softWrap = false
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    item {
+                        GlassCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            cornerRadius = 20.dp
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(18.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                                        contentDescription = null,
+                                        tint = EmeraldPrimary
+                                    )
+                                    Text(
+                                        text = appString(R.string.guide_section_title),
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = InkPrimary
+                                    )
+                                }
+
+                                Text(
+                                    text = appString(R.string.guide_section_desc),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = InkSecondary
+                                )
+
+                                OutlinedButton(
+                                    onClick = onOpenGuide,
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor = Color.White.copy(alpha = 0.65f)
+                                    ),
+                                    border = BorderStroke(1.5.dp, EmeraldPrimary),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(54.dp)
+                                        .testTag("backup_open_guide_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                                        contentDescription = null,
+                                        tint = EmeraldPrimary
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = appString(R.string.action_open_guide),
                                         style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
                                         fontWeight = FontWeight.Bold,
                                         color = EmeraldPrimary,

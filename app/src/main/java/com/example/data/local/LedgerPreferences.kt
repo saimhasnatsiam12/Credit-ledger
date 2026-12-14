@@ -19,6 +19,7 @@ class LedgerPreferences(private val context: Context) {
     private object Keys {
         val SHOP_NAME = stringPreferencesKey("shop_name")
         val SAMPLE_SEEDED = booleanPreferencesKey("sample_seeded")
+        val DEMO_CLEARED_V2 = booleanPreferencesKey("demo_cleared_v2")
         val APP_LANGUAGE = stringPreferencesKey("app_language")
     }
 
@@ -49,6 +50,16 @@ class LedgerPreferences(private val context: Context) {
 
     suspend fun markSampleSeeded() {
         context.ledgerDataStore.edit { prefs ->
+            prefs[Keys.SAMPLE_SEEDED] = true
+        }
+    }
+
+    suspend fun isDemoClearedV2(): Boolean =
+        context.ledgerDataStore.data.map { prefs -> prefs[Keys.DEMO_CLEARED_V2] ?: false }.first()
+
+    suspend fun markDemoClearedV2() {
+        context.ledgerDataStore.edit { prefs ->
+            prefs[Keys.DEMO_CLEARED_V2] = true
             prefs[Keys.SAMPLE_SEEDED] = true
         }
     }

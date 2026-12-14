@@ -109,4 +109,22 @@
     <string name="msg_backup_invalid">Backup file is invalid or unreadable</string>
     <string name="msg_backup_restored">Data restored successfully</string>
     <string name="msg_backup_empty">No customers found in this backup file</string>
+
+    <!-- Visual User Guide -->
+    <string name="action_open_guide">View Picture Guide</string>
+    <string name="guide_title">How to Use This App</string>
+    <string name="guide_section_title">Visual User Guide</string>
+    <string name="guide_section_desc">See what each button does with 3 easy step-by-step pictures.</string>
+    <string name="guide_card1_title">1. Home Screen &amp; Customer List</string>
+    <string name="guide_card1_desc">• Tap ‘বাং | EN’ to switch language and ‘Backup’ to set your shop name or save backups.\n• View Total Due, Today’s Credit, and Today’s Collection at the top.\n• Tap ‘+ Add Customer’ at the bottom to add your own customers.</string>
+    <string name="guide_card2_title">2. Credit, Payment &amp; WhatsApp Reminder</string>
+    <string name="guide_card2_desc">• Open any customer to Call, Edit, or Delete them.\n• Tap ‘Remind on WhatsApp’ to send a polite due message in one tap.\n• Use ‘Credit Given’ or ‘Payment Got’ to record amounts, dates, and notes.</string>
+    <string name="guide_card3_title">3. Shop Name &amp; Backup / Restore</string>
+    <string name="guide_card3_desc">• Save your Shop Name so it appears inside WhatsApp reminders.\n• Export a .json backup file anytime and restore it on Android or Web.</string>
+
+    <!-- About Developer (Left 3-Dot Menu) -->
+    <string name="cd_about_menu">Developer and app info menu</string>
+    <string name="about_headline">Made by Saim Hasnat Siam</string>
+    <string name="about_bio">I’m Siam, a Computer Science and Technology student with a strong passion for programming and technology. I enjoy coding, building web and app projects, and exploring new tools and ideas. Always eager to learn, improve my skills, and create something meaningful along the way.</string>
+    <string name="action_close">Close</string>
 </resources>

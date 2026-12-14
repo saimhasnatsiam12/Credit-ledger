@@ -24,12 +24,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PersonOutline
 import androidx.compose.material.icons.filled.Search
@@ -38,6 +41,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
@@ -69,6 +73,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.data.local.CustomerSummary
+import com.example.ui.components.AboutDeveloperDialog
 import com.example.ui.components.AddOrEditCustomerDialog
 import com.example.ui.components.GlassBackdrop
 import com.example.ui.components.GlassBottomBarSurface
@@ -102,12 +107,14 @@ import kotlinx.coroutines.launch
 fun HomeScreen(
     viewModel: HomeViewModel,
     onCustomerClick: (Long) -> Unit,
-    onOpenBackup: () -> Unit
+    onOpenBackup: () -> Unit,
+    onOpenGuide: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val language = LocalAppLanguage.current
     val appResources = LocalAppResources.current
     var showAddCustomerDialog by remember { mutableStateOf(false) }
+    var showAboutDialog by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -122,25 +129,39 @@ fun HomeScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .statusBarsPadding()
-                            .padding(horizontal = 12.dp, vertical = 12.dp),
+                            .padding(horizontal = 8.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        IconButton(
+                            onClick = { showAboutDialog = true },
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("left_three_dot_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.MoreVert,
+                                contentDescription = appString(R.string.cd_about_menu),
+                                tint = Color.White,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+
                         Image(
                             painter = painterResource(id = R.drawable.ic_app_logo_user),
                             contentDescription = appString(R.string.app_name),
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
-                                .size(44.dp)
-                                .clip(RoundedCornerShape(12.dp))
+                                .size(38.dp)
+                                .clip(RoundedCornerShape(10.dp))
                                 .border(
                                     width = 1.5.dp,
                                     color = Color.White.copy(alpha = 0.65f),
-                                    shape = RoundedCornerShape(12.dp)
+                                    shape = RoundedCornerShape(10.dp)
                                 )
                                 .testTag("app_header_logo")
                         )
 
-                        Spacer(modifier = Modifier.width(10.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
 
                         Column(
                             modifier = Modifier.weight(1f)
@@ -148,7 +169,7 @@ fun HomeScreen(
                             Text(
                                 text = appString(R.string.home_title),
                                 style = MaterialTheme.typography.titleLarge.copy(
-                                    fontSize = 19.sp,
+                                    fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold
                                 ),
                                 color = Color.White,
@@ -157,7 +178,7 @@ fun HomeScreen(
                             )
                             Text(
                                 text = appString(R.string.home_subtitle),
-                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
                                 color = Color.White.copy(alpha = 0.88f),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -392,7 +413,10 @@ fun HomeScreen(
 
                     if (uiState.customers.isEmpty() && !uiState.isLoading) {
                         item {
-                            EmptyCustomersCard(isSearchActive = uiState.searchQuery.isNotBlank())
+                            EmptyCustomersCard(
+                                isSearchActive = uiState.searchQuery.isNotBlank(),
+                                onOpenGuide = onOpenGuide
+                            )
                         }
                     } else {
                         itemsIndexed(
@@ -431,6 +455,13 @@ fun HomeScreen(
                     }
                 }
             }
+        )
+    }
+
+    if (showAboutDialog) {
+        AboutDeveloperDialog(
+            onDismiss = { showAboutDialog = false },
+            onOpenGuide = onOpenGuide
         )
     }
 }
@@ -761,7 +792,10 @@ private fun CustomerDueAmountBlock(
 }
 
 @Composable
-private fun EmptyCustomersCard(isSearchActive: Boolean) {
+private fun EmptyCustomersCard(
+    isSearchActive: Boolean,
+    onOpenGuide: () -> Unit
+) {
     GlassCard(
         modifier = Modifier.fillMaxWidth(),
         cornerRadius = 18.dp
@@ -769,9 +803,9 @@ private fun EmptyCustomersCard(isSearchActive: Boolean) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(28.dp),
+                .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Icon(
                 imageVector = Icons.Default.PersonOutline,
@@ -792,6 +826,36 @@ private fun EmptyCustomersCard(isSearchActive: Boolean) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = InkSecondary
             )
+            if (!isSearchActive) {
+                OutlinedButton(
+                    onClick = onOpenGuide,
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.2.dp, EmeraldPrimary),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = Color.White.copy(alpha = 0.72f)
+                    ),
+                    modifier = Modifier
+                        .padding(top = 4.dp)
+                        .height(48.dp)
+                        .testTag("empty_open_guide_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                        contentDescription = null,
+                        tint = EmeraldPrimary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = appString(R.string.action_open_guide),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = EmeraldPrimary,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
+            }
         }
     }
 }

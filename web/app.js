@@ -88,7 +88,17 @@
       toastEntryDeleted: 'লেনদেন মুছে ফেলা হয়েছে',
       toastExported: 'ব্যাকআপ ফাইল সফলভাবে সেভ হয়েছে',
       toastInvalidBackup: 'ব্যাকআপ ফাইলটি সঠিক নয় বা পড়া যায়নি',
-      toastRestored: 'তথ্য সফলভাবে পুনরুদ্ধার হয়েছে'
+      toastRestored: 'তথ্য সফলভাবে পুনরুদ্ধার হয়েছে',
+      openGuide: 'ছবিসহ ব্যবহারের নিয়ম',
+      guideTitle: 'অ্যাপ ব্যবহারের নিয়ম',
+      guideSectionTitle: 'ছবিসহ সহজ গাইড',
+      guideSectionDesc: 'কোন বোতামে কী কাজ হয় তা ৩টি ছবির মাধ্যমে সহজে বুঝে নিন।',
+      guideCard1Title: '১. হোম স্ক্রিন ও কাস্টমার তালিকা',
+      guideCard1Desc: '• উপরে ‘বাং | EN’ দিয়ে ভাষা বদলান এবং ‘ব্যাকআপ’ বোতামে গিয়ে দোকানের নাম ও ব্যাকআপ রাখুন।\n• মাঝখানে সর্বমোট বাকি, আজকের বাকি ও আজকের আদায় দেখবেন।\n• নিচের ‘+ নতুন কাস্টমার’ বোতামে চাপ দিয়ে নিজের কাস্টমার যোগ করুন।',
+      guideCard2Title: '২. বাকি, আদায় ও হোয়াটসঅ্যাপ তাগাদা',
+      guideCard2Desc: '• যেকোনো কাস্টমারে চাপ দিলে ‘কল করুন’, ‘বদলান’ ও ‘মুছুন’ বোতাম পাবেন।\n• ‘হোয়াটসঅ্যাপে মনে করিয়ে দিন’ বোতামে এক চাপেই ভদ্র তাগাদা মেসেজ পাঠানো যাবে।\n• ‘বাকি দিলাম’ বা ‘টাকা পেলাম’ বোতামে টাকা, তারিখ ও বিবরণ লিখে সেভ করুন।',
+      guideCard3Title: '৩. দোকানের নাম ও ব্যাকআপ-রিস্টোর',
+      guideCard3Desc: '• দোকানের নাম সেভ করলে হোয়াটসঅ্যাপ মেসেজে দোকানের নাম দেখাবে।\n• ‘ফাইলে ব্যাকআপ সেভ করুন’ দিয়ে ফোনে .json ব্যাকআপ রাখুন এবং প্রয়োজনে Android ও Web অ্যাপের মধ্যে রিস্টোর করুন।'
     },
     en: {
       homeTitle: 'Credit Ledger',
@@ -173,7 +183,17 @@
       toastEntryDeleted: 'Transaction deleted',
       toastExported: 'Backup file saved successfully',
       toastInvalidBackup: 'Backup file is invalid or unreadable',
-      toastRestored: 'Data restored successfully'
+      toastRestored: 'Data restored successfully',
+      openGuide: 'View Picture Guide',
+      guideTitle: 'How to Use This App',
+      guideSectionTitle: 'Visual User Guide',
+      guideSectionDesc: 'See what each button does with 3 easy step-by-step pictures.',
+      guideCard1Title: '1. Home Screen & Customer List',
+      guideCard1Desc: "• Tap ‘বাং | EN’ to switch language and ‘Backup’ to set your shop name or save backups.\n• View Total Due, Today's Credit, and Today's Collection at the top.\n• Tap ‘+ Add Customer’ at the bottom to add your own customers.",
+      guideCard2Title: '2. Credit, Payment & WhatsApp Reminder',
+      guideCard2Desc: "• Open any customer to Call, Edit, or Delete them.\n• Tap ‘Remind on WhatsApp’ to send a polite due message in one tap.\n• Use ‘Credit Given’ or ‘Payment Got’ to record amounts, dates, and notes.",
+      guideCard3Title: '3. Shop Name & Backup / Restore',
+      guideCard3Desc: '• Save your Shop Name so it appears inside WhatsApp reminders.\n• Export a .json backup file anytime and restore it on Android or Web.'
     }
   };
 
@@ -273,66 +293,22 @@
     return digits;
   }
 
-  function createSeedState() {
-    const now = Date.now();
-    const day = 86400000;
+  const LEGACY_DEMO_PAIRS = new Set([
+    'করিম উদ্দিন|01711234567',
+    'রহিমা বেগম|01819456789',
+    'জামাল হোসেন|01912345678',
+    'সালমা আক্তার|01675890123',
+    'রফিকুল ইসলাম|01552678901'
+  ]);
+
+  function createEmptyState() {
     return {
       version: 1,
       language: 'bn',
       shopName: '',
-      nextId: 100,
-      customers: [
-        {
-          id: 1,
-          name: 'করিম উদ্দিন',
-          phone: '01711234567',
-          createdAt: now - 5 * day,
-          transactions: [
-            { id: 11, type: 'CREDIT', amount: 2200, transactionDate: now - 4 * day, note: 'চাল, ডাল ও সয়াবিন তেল' },
-            { id: 12, type: 'PAYMENT', amount: 1000, transactionDate: now - 2 * day, note: 'নগদ পরিশোধ' },
-            { id: 13, type: 'CREDIT', amount: 1650, transactionDate: now, note: 'মাসিক মুদি বাজার' }
-          ]
-        },
-        {
-          id: 2,
-          name: 'রহিমা বেগম',
-          phone: '01819456789',
-          createdAt: now - 4 * day,
-          transactions: [
-            { id: 21, type: 'CREDIT', amount: 2400, transactionDate: now - 3 * day, note: 'আটা, চিনি ও গুঁড়া দুধ' },
-            { id: 22, type: 'PAYMENT', amount: 500, transactionDate: now, note: 'নগদ জমা' }
-          ]
-        },
-        {
-          id: 3,
-          name: 'জামাল হোসেন',
-          phone: '01912345678',
-          createdAt: now - 6 * day,
-          transactions: [
-            { id: 31, type: 'CREDIT', amount: 1200, transactionDate: now - 5 * day, note: 'চা পাতা ও বিস্কুট' }
-          ]
-        },
-        {
-          id: 4,
-          name: 'সালমা আক্তার',
-          phone: '01675890123',
-          createdAt: now - 3 * day,
-          transactions: [
-            { id: 41, type: 'CREDIT', amount: 950, transactionDate: now - day, note: 'সাবান, শ্যাম্পু ও তেল' },
-            { id: 42, type: 'PAYMENT', amount: 500, transactionDate: now, note: 'বিকাশ পরিশোধ' }
-          ]
-        },
-        {
-          id: 5,
-          name: 'রফিকুল ইসলাম',
-          phone: '01552678901',
-          createdAt: now - 7 * day,
-          transactions: [
-            { id: 51, type: 'CREDIT', amount: 800, transactionDate: now - 6 * day, note: 'নাস্তা ও কোমল পানীয়' },
-            { id: 52, type: 'PAYMENT', amount: 800, transactionDate: now, note: 'সম্পূর্ণ পরিশোধ' }
-          ]
-        }
-      ]
+      nextId: 1,
+      demoClearedV2: true,
+      customers: []
     };
   }
 
@@ -340,17 +316,24 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        const seeded = createSeedState();
-        saveState(seeded);
-        return seeded;
+        const initial = createEmptyState();
+        saveState(initial);
+        return initial;
       }
       const parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.customers)) throw new Error('bad');
+      if (!parsed.demoClearedV2) {
+        if (parsed.customers.length > 0 && parsed.customers.every((c) => LEGACY_DEMO_PAIRS.has(`${c.name}|${c.phone}`))) {
+          parsed.customers = [];
+        }
+        parsed.demoClearedV2 = true;
+        saveState(parsed);
+      }
       return parsed;
     } catch {
-      const seeded = createSeedState();
-      saveState(seeded);
-      return seeded;
+      const initial = createEmptyState();
+      saveState(initial);
+      return initial;
     }
   }
 
@@ -359,7 +342,7 @@
   }
 
   let state = loadState();
-  let view = 'home'; // 'home' | 'detail' | 'backup'
+  let view = 'home'; // 'home' | 'detail' | 'backup' | 'guide'
   let selectedCustomerId = null;
   let searchQuery = '';
   let toastTimer = null;
@@ -818,9 +801,16 @@
 
     const listContainer = el('div', { style: 'display:flex; flex-direction:column; gap:12px;' });
     if (customers.length === 0) {
+      const isSearching = Boolean(searchQuery.trim());
       listContainer.appendChild(el('div', { className: 'glass-card empty-card' }, [
         el('div', { style: 'font-size:18px; font-weight:700;', textContent: L.emptyCustomers }),
-        el('div', { style: 'font-size:14px; color:var(--ink-sub); margin-top:6px;', textContent: searchQuery.trim() ? L.emptySearchHint : L.emptyCustomersHint })
+        el('div', { style: 'font-size:14px; color:var(--ink-sub); margin-top:6px;', textContent: isSearching ? L.emptySearchHint : L.emptyCustomersHint }),
+        !isSearching ? el('button', {
+          type: 'button',
+          className: 'btn btn-outline-green guide-trigger-btn',
+          textContent: '❓ ' + L.openGuide,
+          onClick: () => { view = 'guide'; render(); }
+        }) : null
       ]));
     } else {
       customers.forEach((c, idx) => {
@@ -1164,9 +1154,53 @@
             input.click();
           }
         })
+      ]),
+      el('div', { className: 'glass-card detail-card' }, [
+        el('h2', { className: 'list-title', textContent: '❓ ' + L.guideSectionTitle }),
+        el('p', { style: 'margin:0; font-size:16px; color:var(--ink-sub);', textContent: L.guideSectionDesc }),
+        el('button', {
+          type: 'button',
+          className: 'btn btn-outline-green',
+          textContent: L.openGuide,
+          onClick: () => { view = 'guide'; render(); }
+        })
       ])
     ]);
 
+    root.appendChild(topBar);
+    root.appendChild(main);
+  }
+
+  function renderGuide(root) {
+    const L = t();
+    const topBar = el('header', { className: 'top-bar' }, [
+      el('div', { className: 'top-bar-inner' }, [
+        el('button', {
+          type: 'button',
+          className: 'back-btn',
+          textContent: '←',
+          onClick: () => { view = 'home'; render(); }
+        }),
+        el('div', { className: 'header-title-wrap' }, [
+          el('h1', { className: 'header-title', textContent: L.guideTitle })
+        ]),
+        renderLanguageToggle()
+      ])
+    ]);
+
+    const cards = [
+      { title: L.guideCard1Title, desc: L.guideCard1Desc, img: './guide-home.jpg' },
+      { title: L.guideCard2Title, desc: L.guideCard2Desc, img: './guide-detail.jpg' },
+      { title: L.guideCard3Title, desc: L.guideCard3Desc, img: './guide-backup.jpg' }
+    ].map((item) =>
+      el('div', { className: 'glass-card detail-card' }, [
+        el('h2', { className: 'list-title', style: 'color:var(--emerald);', textContent: item.title }),
+        el('img', { className: 'guide-img', src: item.img, alt: item.title, loading: 'lazy' }),
+        el('p', { className: 'guide-desc', textContent: item.desc })
+      ])
+    );
+
+    const main = el('main', { className: 'main-content no-bottom-bar' }, cards);
     root.appendChild(topBar);
     root.appendChild(main);
   }
@@ -1195,7 +1229,8 @@
     root.textContent = '';
     if (view === 'home') renderHome(root);
     else if (view === 'detail') renderDetail(root);
-    else renderBackup(root);
+    else if (view === 'backup') renderBackup(root);
+    else renderGuide(root);
   }
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

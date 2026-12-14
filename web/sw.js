@@ -1,4 +1,4 @@
-const CACHE_NAME = 'credit-ledger-v1';
+const CACHE_NAME = 'credit-ledger-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,10 @@ const ASSETS = [
   './app.js',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './guide-home.jpg',
+  './guide-detail.jpg',
+  './guide-backup.jpg'
 ];
 
 self.addEventListener('install', (event) => {

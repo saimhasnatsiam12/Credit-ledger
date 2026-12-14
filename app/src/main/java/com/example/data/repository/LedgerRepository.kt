@@ -53,110 +53,23 @@ class LedgerRepository(
     }
 
     suspend fun ensureSampleDataSeeded() {
-        if (preferences.isSampleSeeded()) return
-        if (dao.getCustomerCount() > 0) {
-            preferences.markSampleSeeded()
-            return
-        }
+        if (preferences.isDemoClearedV2()) return
 
-        val now = System.currentTimeMillis()
-        val dayMs = 24L * 60L * 60L * 1000L
-
-        val samples = listOf(
-            CustomerEntity(name = "করিম উদ্দিন", phone = "01711234567", createdAt = now - 5 * dayMs) to listOf(
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.CREDIT,
-                    amount = 2200L,
-                    transactionDate = now - 4 * dayMs,
-                    note = "চাল, ডাল ও সয়াবিন তেল",
-                    createdAt = now - 4 * dayMs
-                ),
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.PAYMENT,
-                    amount = 1000L,
-                    transactionDate = now - 2 * dayMs,
-                    note = "নগদ পরিশোধ",
-                    createdAt = now - 2 * dayMs
-                ),
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.CREDIT,
-                    amount = 1650L,
-                    transactionDate = now,
-                    note = "মাসিক মুদি বাজার",
-                    createdAt = now
-                )
-            ),
-            CustomerEntity(name = "রহিমা বেগম", phone = "01819456789", createdAt = now - 4 * dayMs) to listOf(
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.CREDIT,
-                    amount = 2400L,
-                    transactionDate = now - 3 * dayMs,
-                    note = "আটা, চিনি ও গুঁড়া দুধ",
-                    createdAt = now - 3 * dayMs
-                ),
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.PAYMENT,
-                    amount = 500L,
-                    transactionDate = now,
-                    note = "নগদ জমা",
-                    createdAt = now
-                )
-            ),
-            CustomerEntity(name = "জামাল হোসেন", phone = "01912345678", createdAt = now - 6 * dayMs) to listOf(
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.CREDIT,
-                    amount = 1200L,
-                    transactionDate = now - 5 * dayMs,
-                    note = "চা পাতা ও বিস্কুট",
-                    createdAt = now - 5 * dayMs
-                )
-            ),
-            CustomerEntity(name = "সালমা আক্তার", phone = "01675890123", createdAt = now - 3 * dayMs) to listOf(
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.CREDIT,
-                    amount = 950L,
-                    transactionDate = now - 1 * dayMs,
-                    note = "সাবান, শ্যাম্পু ও তেল",
-                    createdAt = now - 1 * dayMs
-                ),
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.PAYMENT,
-                    amount = 500L,
-                    transactionDate = now,
-                    note = "বিকাশ পরিশোধ",
-                    createdAt = now
-                )
-            ),
-            CustomerEntity(name = "রফিকুল ইসলাম", phone = "01552678901", createdAt = now - 7 * dayMs) to listOf(
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.CREDIT,
-                    amount = 800L,
-                    transactionDate = now - 6 * dayMs,
-                    note = "নাস্তা ও কোমল পানীয়",
-                    createdAt = now - 6 * dayMs
-                ),
-                TransactionEntity(
-                    customerId = 0L,
-                    type = TransactionType.PAYMENT,
-                    amount = 800L,
-                    transactionDate = now,
-                    note = "সম্পূর্ণ পরিশোধ",
-                    createdAt = now
-                )
+        val existing = dao.getAllCustomersOnce()
+        if (existing.isNotEmpty()) {
+            val legacyDemoEntries = setOf(
+                "করিম উদ্দিন" to "01711234567",
+                "রহিমা বেগম" to "01819456789",
+                "জামাল হোসেন" to "01912345678",
+                "সালমা আক্তার" to "01675890123",
+                "রফিকুল ইসলাম" to "01552678901"
             )
-        )
-
-        dao.replaceLedgerData(samples)
-        preferences.markSampleSeeded()
+            val onlyLegacyDemo = existing.all { (it.name to it.phone) in legacyDemoEntries }
+            if (onlyLegacyDemo) {
+                dao.replaceLedgerData(emptyList())
+            }
+        }
+        preferences.markDemoClearedV2()
     }
 
     suspend fun addCustomer(

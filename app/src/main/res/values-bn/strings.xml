@@ -109,4 +109,22 @@
     <string name="msg_backup_invalid">ব্যাকআপ ফাইলটি সঠিক নয় বা পড়া যায়নি</string>
     <string name="msg_backup_restored">তথ্য সফলভাবে পুনরুদ্ধার হয়েছে</string>
     <string name="msg_backup_empty">এই ব্যাকআপ ফাইলে কোনো কাস্টমার পাওয়া যায়নি</string>
+
+    <!-- Visual User Guide -->
+    <string name="action_open_guide">ছবিসহ ব্যবহারের নিয়ম</string>
+    <string name="guide_title">অ্যাপ ব্যবহারের নিয়ম</string>
+    <string name="guide_section_title">ছবিসহ সহজ গাইড</string>
+    <string name="guide_section_desc">কোন বোতামে কী কাজ হয় তা ৩টি ছবির মাধ্যমে সহজে বুঝে নিন।</string>
+    <string name="guide_card1_title">১. হোম স্ক্রিন ও কাস্টমার তালিকা</string>
+    <string name="guide_card1_desc">• উপরে ‘বাং | EN’ দিয়ে ভাষা বদলান এবং ‘ব্যাকআপ’ বোতামে গিয়ে দোকানের নাম ও ব্যাকআপ রাখুন।\n• মাঝখানে সর্বমোট বাকি, আজকের বাকি ও আজকের আদায় দেখবেন।\n• নিচের ‘+ নতুন কাস্টমার’ বোতামে চাপ দিয়ে নিজের কাস্টমার যোগ করুন।</string>
+    <string name="guide_card2_title">২. বাকি, আদায় ও হোয়াটসঅ্যাপ তাগাদা</string>
+    <string name="guide_card2_desc">• যেকোনো কাস্টমারে চাপ দিলে ‘কল করুন’, ‘বদলান’ ও ‘মুছুন’ বোতাম পাবেন।\n• ‘হোয়াটসঅ্যাপে মনে করিয়ে দিন’ বোতামে এক চাপেই ভদ্র তাগাদা মেসেজ পাঠানো যাবে।\n• ‘বাকি দিলাম’ বা ‘টাকা পেলাম’ বোতামে টাকা, তারিখ ও বিবরণ লিখে সেভ করুন।</string>
+    <string name="guide_card3_title">৩. দোকানের নাম ও ব্যাকআপ-রিস্টোর</string>
+    <string name="guide_card3_desc">• দোকানের নাম সেভ করলে হোয়াটসঅ্যাপ মেসেজে দোকানের নাম দেখাবে।\n• ‘ফাইলে ব্যাকআপ সেভ করুন’ দিয়ে ফোনে .json ব্যাকআপ রাখুন এবং প্রয়োজনে Android ও Web অ্যাপের মধ্যে রিস্টোর করুন।</string>
+
+    <!-- About Developer (Left 3-Dot Menu) -->
+    <string name="cd_about_menu">তৈরির তথ্য ও মেনু</string>
+    <string name="about_headline">Made by Saim Hasnat Siam</string>
+    <string name="about_bio">I’m Siam, a Computer Science and Technology student with a strong passion for programming and technology. I enjoy coding, building web and app projects, and exploring new tools and ideas. Always eager to learn, improve my skills, and create something meaningful along the way.</string>
+    <string name="action_close">বন্ধ করুন</string>
 </resources>
