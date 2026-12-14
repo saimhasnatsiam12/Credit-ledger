@@ -1,0 +1,112 @@
+<resources>
+    <string name="app_name">Credit ledger</string>
+
+    <!-- Language Toggle -->
+    <string name="lang_bn_short">বাং</string>
+    <string name="lang_en_short">EN</string>
+    <string name="cd_toggle_language">বাংলা ও ইংরেজি ভাষা বদলান</string>
+
+    <!-- Home Screen -->
+    <string name="home_title">বাকি খাতা</string>
+    <string name="home_subtitle">সহজ দোকান হিসাব</string>
+    <string name="action_backup">ব্যাকআপ</string>
+    <string name="summary_total_due">সর্বমোট বাকি</string>
+    <string name="summary_today_credit">আজকের বাকি</string>
+    <string name="summary_today_collection">আজকের আদায়</string>
+    <string name="search_placeholder">নাম বা মোবাইল নম্বর দিয়ে খুঁজুন</string>
+    <string name="cd_clear_search">খোঁজা মুছে ফেলুন</string>
+    <string name="cd_search_icon">খোঁজার আইকন</string>
+    <string name="customer_list_header">কাস্টমার তালিকা</string>
+    <string name="customer_list_sort_hint">বেশি বাকি আগে</string>
+    <string name="customer_count_format">মোট %s জন</string>
+    <string name="action_add_customer">নতুন কাস্টমার</string>
+    <string name="status_settled">পরিশোধিত</string>
+    <string name="status_advance">অগ্রিম জমা</string>
+    <string name="label_due">বাকি</string>
+    <string name="empty_customers_title">কোনো কাস্টমার পাওয়া যায়নি</string>
+    <string name="empty_customers_hint">নতুন কাস্টমার যোগ করতে নিচের বড় বোতামে চাপ দিন</string>
+    <string name="empty_search_hint">অন্য নাম বা নম্বর দিয়ে খুঁজে দেখুন</string>
+
+    <!-- Add / Edit Customer Dialog -->
+    <string name="dialog_add_customer_title">নতুন কাস্টমার যোগ করুন</string>
+    <string name="dialog_edit_customer_title">কাস্টমারের তথ্য বদলান</string>
+    <string name="field_customer_name">কাস্টমারের নাম</string>
+    <string name="hint_customer_name">যেমন: করিম মিয়া</string>
+    <string name="field_customer_phone">মোবাইল নম্বর</string>
+    <string name="hint_customer_phone">যেমন: ০১৭১২৩৪৫৬৭৮</string>
+    <string name="field_opening_due">আগের বাকি থাকলে লিখুন (ঐচ্ছিক)</string>
+    <string name="hint_amount">যেমন: ৫০০</string>
+    <string name="opening_due_note">আগের হিসাব</string>
+    <string name="error_name_required">অনুগ্রহ করে কাস্টমারের নাম লিখুন</string>
+    <string name="error_phone_required">সঠিক মোবাইল নম্বর লিখুন (কমপক্ষে ৬ সংখ্যা)</string>
+    <string name="error_amount_invalid">সঠিক টাকার পরিমাণ লিখুন</string>
+    <string name="action_save">সংরক্ষণ করুন</string>
+    <string name="action_cancel">বাতিল</string>
+
+    <!-- Customer Detail Screen -->
+    <string name="detail_title">কাস্টমারের হিসাব</string>
+    <string name="cd_navigate_back">পেছনে যান</string>
+    <string name="label_current_due">বর্তমান বাকি</string>
+    <string name="label_current_advance">বর্তমান অগ্রিম</string>
+    <string name="action_call">কল করুন</string>
+    <string name="action_edit">বদলান</string>
+    <string name="action_delete">মুছুন</string>
+    <string name="action_whatsapp_remind">হোয়াটসঅ্যাপে মনে করিয়ে দিন</string>
+    <string name="whatsapp_no_due_hint">বাকি নেই, তাই মনে করানোর দরকার নেই</string>
+    <string name="action_credit_given">বাকি দিলাম</string>
+    <string name="action_payment_received">টাকা পেলাম</string>
+    <string name="history_header">লেনদেনের ইতিহাস</string>
+    <string name="history_empty_title">এখনো কোনো লেনদেন নেই</string>
+    <string name="history_empty_hint">হিসাব যোগ করতে উপরের \"বাকি দিলাম\" বা \"টাকা পেলাম\" বোতামে চাপ দিন</string>
+    <string name="label_no_note">বিবরণ নেই</string>
+    <string name="cd_delete_transaction">লেনদেন মুছুন</string>
+
+    <!-- Transaction Entry Dialog -->
+    <string name="dialog_credit_title">বাকি দিলাম — হিসাব লিখুন</string>
+    <string name="dialog_payment_title">টাকা পেলাম — হিসাব লিখুন</string>
+    <string name="field_amount">টাকার পরিমাণ (৳)</string>
+    <string name="field_date">তারিখ</string>
+    <string name="label_today">আজ</string>
+    <string name="action_pick_date">তারিখ বদলান</string>
+    <string name="field_note">নোট / বিবরণ (ঐচ্ছিক)</string>
+    <string name="hint_credit_note">যেমন: চাল, ডাল ও তেল</string>
+    <string name="hint_payment_note">যেমন: নগদ পরিশোধ</string>
+    <string name="action_save_entry">হিসাব সেভ করুন</string>
+
+    <!-- Confirmations & Feedback -->
+    <string name="confirm_delete_customer_title">কাস্টমার মুছে ফেলবেন?</string>
+    <string name="confirm_delete_customer_body">%1$s-এর নাম ও সব লেনদেনের হিসাব স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="confirm_delete_tx_title">লেনদেন মুছে ফেলবেন?</string>
+    <string name="confirm_delete_tx_body">এই %1$s টাকার হিসাবটি মুছে ফেললে মোট বাকি আবার হিসাব হবে।</string>
+    <string name="action_confirm_delete">হ্যাঁ, মুছে ফেলুন</string>
+    <string name="msg_whatsapp_fallback">হোয়াটসঅ্যাপ সরাসরি খোলা যায়নি, শেয়ার মেনু খোলা হচ্ছে</string>
+    <string name="msg_dialer_error">ফোন অ্যাপ খোলা যায়নি</string>
+    <string name="msg_customer_added">নতুন কাস্টমার যোগ করা হয়েছে</string>
+    <string name="msg_customer_updated">কাস্টমারের তথ্য হালনাগাদ হয়েছে</string>
+    <string name="msg_entry_saved">হিসাব সংরক্ষণ করা হয়েছে</string>
+    <string name="msg_entry_deleted">লেনদেন মুছে ফেলা হয়েছে</string>
+
+    <!-- Backup & Settings Screen -->
+    <string name="backup_title">ব্যাকআপ ও সেটিংস</string>
+    <string name="section_shop_info">দোকানের তথ্য</string>
+    <string name="field_shop_name">দোকানের নাম (ঐচ্ছিক)</string>
+    <string name="hint_shop_name">যেমন: মদিনা স্টোর</string>
+    <string name="shop_name_helper">হোয়াটসঅ্যাপ মেসেজে দোকানের নাম দেখাবে</string>
+    <string name="action_save_shop_name">দোকানের নাম সেভ করুন</string>
+    <string name="msg_shop_name_saved">দোকানের নাম সংরক্ষণ করা হয়েছে</string>
+    <string name="section_export_backup">ফাইলে ব্যাকআপ রাখুন</string>
+    <string name="export_backup_desc">আপনার সব কাস্টমার এবং বাকি-আদায়ের হিসাব ফোনের একটি ফাইলে নিরাপদে সংরক্ষণ করুন।</string>
+    <string name="action_export_backup">ফাইলে ব্যাকআপ সেভ করুন</string>
+    <string name="section_import_backup">ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</string>
+    <string name="import_backup_desc">আগে সেভ করা ব্যাকআপ (.json) ফাইল বেছে নিয়ে সব হিসাব ফিরিয়ে আনুন।</string>
+    <string name="action_import_backup">ফাইল থেকে পুনরুদ্ধার করুন</string>
+    <string name="dialog_restore_title">ব্যাকআপ পুনরুদ্ধার করবেন?</string>
+    <string name="dialog_restore_body">ফাইলে %1$s জন কাস্টমার এবং %2$s টি লেনদেন পাওয়া গেছে। আপনি কীভাবে ফিরিয়ে আনতে চান?</string>
+    <string name="action_restore_replace">আগের সব মুছে নতুন বসান</string>
+    <string name="action_restore_merge">আগের তথ্যের সাথে যোগ করুন</string>
+    <string name="msg_backup_exported">ব্যাকআপ ফাইল সফলভাবে সেভ হয়েছে</string>
+    <string name="msg_backup_export_failed">ব্যাকআপ সেভ করা যায়নি</string>
+    <string name="msg_backup_invalid">ব্যাকআপ ফাইলটি সঠিক নয় বা পড়া যায়নি</string>
+    <string name="msg_backup_restored">তথ্য সফলভাবে পুনরুদ্ধার হয়েছে</string>
+    <string name="msg_backup_empty">এই ব্যাকআপ ফাইলে কোনো কাস্টমার পাওয়া যায়নি</string>
+</resources>

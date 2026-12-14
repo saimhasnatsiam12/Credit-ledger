@@ -1,0 +1,79 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare debug keystore
+        run: |
+          if [ -s debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          elif [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v -keystore debug.keystore \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest --tests "com.example.CreditLedgerUnitTest"
+
+      - name: Build Android APK
+        run: ./gradlew assembleDebug
+
+      - name: Prepare APK for distribution
+        run: |
+          mkdir -p release-assets
+          cp app/build/outputs/apk/debug/app-debug.apk release-assets/CreditLedger.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CreditLedger-APK
+          path: release-assets/CreditLedger.apk
+
+      - name: Publish APK to GitHub Releases (Tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/CreditLedger.apk
+          generate_release_notes: true
+
+      - name: Publish Latest APK to GitHub Releases
+        if: "!startsWith(github.ref, 'refs/tags/v')"
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: "Credit Ledger Android APK (Latest)"
+          body: |
+            Download `CreditLedger.apk` below to install **Credit ledger (বাকি খাতা)** on any Android phone.
+            - Offline-first local storage
+            - Bangla & English (`বাং | EN`) toggle
+            - One-tap WhatsApp reminders & JSON backup/restore
+          files: release-assets/CreditLedger.apk
+          make_latest: true

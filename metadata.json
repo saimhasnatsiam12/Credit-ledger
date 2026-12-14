@@ -1,0 +1,6 @@
+{
+  "name": "Credit ledger",
+  "description": "Offline Bangla credit ledger (বাকি খাতা) for small shopkeepers in Bangladesh with daily due summaries, WhatsApp reminders, and file backup/restore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

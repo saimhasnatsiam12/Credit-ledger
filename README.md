@@ -1,11 +1,47 @@
-<div align="center">
+# Credit ledger — বাকি খাতা (Android App & Web App)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+দোকানের বাকি হিসাব রাখার জন্য **অফলাইন-ফার্স্ট, বাংলা ও ইংরেজি (`বাং | EN`), মার্বল ও গ্লাস ডিজাইনের** সহজ বাকি খাতা — এখন **দুইটি ফর্মে** ব্যবহারযোগ্য:
 
-  <h1>Built with AI Studio</h2>
+1. **Android App (`.apk`) — GitHub Releases থেকে সবাই ইনস্টল করতে পারবেন**
+2. **Web App (PWA — `/web/`) — GitHub Pages বা যেকোনো ব্রাউজারে সবাই সরাসরি ব্যবহার করতে পারবেন**
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## ১. GitHub-এ প্রকাশ করে Android App (`.apk`) সবাইকে দেওয়ার নিয়ম
 
-</div>
+এই প্রজেক্টে `.github/workflows/android-release.yml` যুক্ত করা আছে।
+
+1. AI Studio-এর **Settings -> Push to GitHub** (অথবা `git push`) দিয়ে প্রজেক্টটি আপনার GitHub রিপোজিটরিতে আপলোড করুন।
+2. আপলোড হওয়ার সাথে সাথেই GitHub Actions অটোমেটিক ইউনিট টেস্ট ও `CreditLedger.apk` বিল্ড করবে।
+3. বিল্ড শেষ হলে আপনার রিপোজিটরির **Releases** পেজে (`Credit Ledger Android APK (Latest)`) গিয়ে `CreditLedger.apk` ডাউনলোড লিংক পাবেন — এই লিংকটি শেয়ার করলে যে কেউ Android ফোনে অ্যাপটি ডাউনলোড ও ইনস্টল করতে পারবেন।
+
+> **দ্রষ্টব্য:** আপনি চাইলে সরাসরি AI Studio-এর Settings মেনু থেকেও APK/AAB জেনারেট করতে পারেন।
+
+---
+
+## ২. Web App (GitHub Pages) চালু করার নিয়ম
+
+এই প্রজেক্টের `web/` ফোল্ডারে সম্পূর্ণ স্ট্যান্ডঅ্যালোন ওয়েব অ্যাপ (PWA) রয়েছে, যা অফলাইনেও চলে এবং ফোনের হোম স্ক্রিনে ইনস্টল করা যায়।
+
+1. প্রজেক্টটি GitHub-এ পুশ করার পর আপনার GitHub রিপোজিটরিতে যান: **Settings -> Pages**।
+2. **Build and deployment -> Source**-এ **`GitHub Actions`** সিলেক্ট করুন।
+3. এরপর `.github/workflows/deploy-web.yml` অটোমেটিক `web/` ফোল্ডারটি পাবলিশ করবে এবং আপনাকে একটি লাইভ ওয়েব লিংক দেবে (`https://<your-username>.github.io/<repo-name>/`)।
+4. এই লিংকটি যেকোনো মোবাইল বা কম্পিউটার ব্রাউজারে ওপেন করে ব্যবহার করা যাবে (এবং Chrome/Safari থেকে **Add to Home Screen / Install App** করা যাবে)।
+
+---
+
+## ৩. Android App ও Web App-এর মধ্যে ডেটা আদান-প্রদান (Backup & Restore)
+
+দুই ভার্সনই সম্পূর্ণ অফলাইন ও স্থানীয় স্টোরেজ ব্যবহার করে (Android-এ Room Database, Web-এ `localStorage`), এবং **একই `.json` ব্যাকআপ ফরম্যাট** সাপোর্ট করে:
+
+- Android অ্যাপের **ব্যাকআপ** ট্যাব থেকে `baki_khata_backup_*.json` এক্সপোর্ট করে Web App-এ **ফাইল থেকে রিস্টোর করুন** দিলে সব কাস্টমার ও লেনদেন চলে আসবে (এবং উল্টোটাও কাজ করবে)।
+
+---
+
+## মূল সুবিধাসমূহ / Key Features
+
+- **বাংলা ও ইংরেজি (`বাং | EN`)** তাৎক্ষণিক ভাষা পরিবর্তন
+- **সর্বোচ্চ বাকি সবার আগে** + **মোট কাস্টমার সংখ্যা হাইলাইট** + এক লাইনে বাকি টাকা
+- **হোয়াটসঅ্যাপ রিমাইন্ডার (`wa.me`)** এক ট্যাপে ভদ্র বাংলা/ইংরেজি বার্তা
+- **ডেইলি সামারি**: আজকের মোট বাকি ও আদায়ের হিসাব
+- **মার্বল ও ফ্রস্টেড গ্লাস UI** (সবুজ ও সোনালি-হলুদ মার্বল কাস্টমার কার্ড)
